@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Latência - Performance Check</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>📊 Analisador de Latência (MS)</h1>
+        
+        <div class="upload-area">
+            <label for="csvFile">Selecione seu arquivo CSV ou gere um exemplo:</label><br><br>
+            <input type="file" id="csvFile" accept=".csv">
+            <button class="secondary" id="btnGenerateSample">Gerar CSV de Exemplo</button>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="filterDate">Filtrar por Dia</label>
+                <select id="filterDate">
+                    <option value="all">Todos os dias</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="minMS">Corte de MS (Mínimo)</label>
+                <input type="number" id="minMS" value="0" step="100">
+            </div>
+
+            <div class="control-group">
+                <label for="startTime">Horário Início</label>
+                <input type="time" id="startTime" value="00:00">
+            </div>
+
+            <div class="control-group">
+                <label for="endTime">Horário Fim</label>
+                <input type="time" id="endTime" value="23:59">
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="chart-wrapper">
+            <canvas id="performanceChart"></canvas>
+        </div>
+
+        <div id="analysis-box" class="analysis-box" style="display: none;">
+            <h3>📊 Estatísticas & Picos</h3>
+            <div id="analysis-content"></div>
+        </div>
+
+        <div id="pattern-box" class="pattern-box" style="display: none;">
+            <h3>🕵️‍♂️ Detecção de Rotinas (Padrões Contínuos)</h3>
+            <div id="pattern-content"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

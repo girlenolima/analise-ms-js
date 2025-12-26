@@ -1,0 +1,132 @@
+:root {
+    --primary: #2563eb;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+h1 { margin-top: 0; color: var(--primary); }
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: end;
+}
+
+.control-group { display: flex; flex-direction: column; }
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #64748b;
+}
+
+input, select, button {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover { background-color: #1d4ed8; }
+button.secondary { background-color: #64748b; }
+
+.chart-wrapper {
+    position: relative;
+    height: 500px;
+    width: 100%;
+}
+
+.upload-area {
+    border: 2px dashed #cbd5e1;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+/* CAIXA 1: Estatísticas (Vermelho) */
+.analysis-box {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #fff1f2;
+    border: 1px solid #fda4af;
+    border-radius: 8px;
+    border-left: 5px solid #e11d48;
+    color: #881337;
+}
+
+.analysis-box h3 {
+    margin-top: 0;
+    color: #be123c;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* CAIXA 2: Padrões (Azul/Roxo) */
+.pattern-box {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    border-left: 5px solid #2563eb;
+    color: #1e3a8a;
+}
+
+.pattern-box h3 {
+    margin-top: 0;
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.insight-item {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.insight-highlight {
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
